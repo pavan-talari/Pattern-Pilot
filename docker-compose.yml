@@ -30,7 +30,7 @@ services:
       PP_LOG_LEVEL: ${PP_LOG_LEVEL:-INFO}
     volumes:
       - .:/app
-      - /Users/pavanktalari/Projects/AmiTara:/projects:ro
+      - ${PP_PROJECTS_ROOT:?Set PP_PROJECTS_ROOT in .env to the host directory that holds the projects to review}:/projects:ro
 
 volumes:
   pp_pgdata:

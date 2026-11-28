@@ -85,10 +85,10 @@ Requires Docker, Python 3.11+ and an API key for the reviewer model.
 ```bash
 git clone https://github.com/pavan-talari/Pattern-Pilot.git
 cd Pattern-Pilot
-cp .env.example .env        # then set OPENAI_API_KEY
+cp .env.example .env        # then set OPENAI_API_KEY and PP_PROJECTS_ROOT
 ```
 
-`docker-compose.yml` mounts a host directory at `/projects` (read-only) so the API can scan your repositories. Change that volume line to the directory that holds the projects you want reviewed, then start the stack:
+`PP_PROJECTS_ROOT` is the host directory that holds the projects you want reviewed. Docker mounts it read-only at `/projects` so the API can scan your repositories. Start the stack:
 
 ```bash
 docker compose up -d
@@ -167,6 +167,7 @@ Set in `.env` (see `.env.example` for the full list).
 | `ANTHROPIC_API_KEY` | none | Enables an Anthropic reviewer |
 | `PP_MAX_ROUNDS` | `3` | Review rounds before escalation |
 | `PP_DEFAULT_REVIEW_PROFILE` | `standard` | `quick`, `standard` or `deep` |
+| `PP_PROJECTS_ROOT` | none (required) | Host directory mounted at `/projects` in the API container |
 | `PP_PATH_MAPPINGS` | empty | `container_path=host_path` pairs |
 | `PP_TIMEZONE` | system local | IANA timezone for timestamps |
 | `DATABASE_URL` | local Postgres on 5437 | Pattern Pilot's own database |
@@ -196,3 +197,7 @@ Pattern Pilot is a working v1 built for single-developer, local use.
 ## How it was built
 
 Pattern Pilot was built with AI coding agents under human direction, and its own changes were reviewed through the loop it implements.
+
+## License
+
+[MIT](./LICENSE)
