@@ -64,7 +64,7 @@ class Settings(BaseSettings):
     pp_timezone: str = ""
 
     # Path mapping: Docker↔Host. Comma-separated pairs of "docker_path=host_path".
-    # Example: "/projects=/Users/pavanktalari/Projects/AmiTara"
+    # Example: "/projects=/home/dev/projects"
     # When running on host (MCP), Docker paths in the DB are translated to host paths.
     # When running in Docker, no translation needed (paths already correct).
     pp_path_mappings: str = ""

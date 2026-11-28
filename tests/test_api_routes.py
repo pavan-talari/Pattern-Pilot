@@ -234,7 +234,7 @@ def test_resolve_repo_path_for_scan_uses_config_mapping(
 ) -> None:
     def fake_is_dir(self: Any) -> bool:
         return str(self) not in {
-            "/Users/pavanktalari/Projects/Amitara/story-engine",
+            "/home/dev/projects/story-engine",
             "/projects",
             "/projects/story-engine",
         }
@@ -243,7 +243,7 @@ def test_resolve_repo_path_for_scan_uses_config_mapping(
         "pattern_pilot.api.routes.projects.get_settings",
         lambda: SimpleNamespace(
             resolve_repo_path=lambda repo_path: repo_path.replace(
-                "/Users/pavanktalari/Projects/Amitara",
+                "/home/dev/projects",
                 "/projects",
             )
         ),
@@ -251,7 +251,7 @@ def test_resolve_repo_path_for_scan_uses_config_mapping(
     monkeypatch.setattr("pathlib.Path.is_dir", fake_is_dir)
 
     resolved = _resolve_repo_path_for_scan(
-        "/Users/pavanktalari/Projects/Amitara/story-engine"
+        "/home/dev/projects/story-engine"
     )
 
     assert resolved == "/projects/story-engine"
@@ -275,7 +275,7 @@ def test_resolve_repo_path_for_scan_keeps_existing_projects_path(
         lambda: SimpleNamespace(
             resolve_repo_path=lambda repo_path: repo_path.replace(
                 "/projects",
-                "/Users/pavanktalari/Projects/AmiTara",
+                "/home/dev/projects",
             )
         ),
     )
@@ -596,7 +596,7 @@ async def test_onboard_project_persists_reviewer_model(
 
     def fake_is_dir(self: Any) -> bool:
         return str(self) not in {
-            "/Users/pavanktalari/Projects/Amitara/story-engine",
+            "/home/dev/projects/story-engine",
             "/projects",
             "/projects/story-engine",
         }
@@ -609,7 +609,7 @@ async def test_onboard_project_persists_reviewer_model(
         "pattern_pilot.api.routes.projects.get_settings",
         lambda: SimpleNamespace(
             resolve_repo_path=lambda repo_path: repo_path.replace(
-                "/Users/pavanktalari/Projects/Amitara",
+                "/home/dev/projects",
                 "/projects",
             )
         ),
@@ -617,7 +617,7 @@ async def test_onboard_project_persists_reviewer_model(
     monkeypatch.setattr("pathlib.Path.is_dir", fake_is_dir)
     monkeypatch.setattr(ProjectScanner, "scan", scan)
     session = _ProjectSession()
-    repo_path = "/Users/pavanktalari/Projects/Amitara/story-engine"
+    repo_path = "/home/dev/projects/story-engine"
 
     project = await onboard_project(
         ProjectCreate(

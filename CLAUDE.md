@@ -13,7 +13,7 @@ Pattern Pilot is **NOT** part of Story Engine. It is a completely independent sy
 ## Repository Path
 
 ```
-/Users/pavanktalari/Projects/AmiTara/Pattern-Pilot/
+<projects-root>/Pattern-Pilot/
 ```
 
 ## What Pattern Pilot IS
@@ -242,7 +242,7 @@ MCP server runs on the HOST machine, not in Docker. It connects to pattern-pilot
   - `backend/governance/`
   - `backend/app/config/governance_policy.py`
   - `backend/app/config/qc_registry.py`
-- Story Engine path: `/Users/pavanktalari/Projects/AmiTara/story-engine/`
+- Story Engine path: `<projects-root>/story-engine/`
 - If Pattern Pilot is removed, Story Engine works exactly the same — zero dependency
 
 ## v1 Scope

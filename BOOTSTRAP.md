@@ -288,7 +288,7 @@ Before starting, confirm:
 1. Start full Docker stack: `docker compose up -d`
 2. Via API or MCP, onboard Story Engine:
    - project_name: "story-engine"
-   - repo_path: `/Users/pavanktalari/Projects/AmiTara/story-engine/`
+   - repo_path: `<projects-root>/story-engine/`
    - connector_type: "story_engine"
    - governance_paths: `["backend/governance/", "backend/app/config/governance_policy.py", "backend/app/config/qc_registry.py"]`
 3. Verify governance files are loaded and hashed
